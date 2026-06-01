@@ -1,0 +1,61 @@
+---
+const currentPath = Astro.url.pathname;
+
+const seasons = [
+  { name: "Season 1", path: "/" },
+  { name: "Season 2", path: "/season2" },
+  { name: "A New Frontier", path: "/season3" },
+  { name: "The Final Season", path: "/season4" },
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 p-6 flex justify-center">
+  <nav
+    class="bg-white border-4 border-black shadow-[8px_8px_0_0_rgba(0,0,0,1)] p-2 "
+  >
+    <ul
+      class="flex items-center text-xl font-header uppercase tracking-widest"
+    >
+      {
+        seasons.map((season) => {
+          const isActive =
+            currentPath === season.path || currentPath === season.path + "/";
+
+          let activeBgClass = "bg-orange-500";
+          let activeTextClass = "text-black";
+          if (season.name === "Season 2") {
+            activeBgClass = "bg-cyan-500";
+          }
+          if (season.name === "A New Frontier") {
+            activeBgClass = "bg-red-600";
+            activeTextClass = "text-white";
+          }
+          if (season.name === "The Final Season") {
+            activeBgClass = "bg-amber-500";
+          }
+
+          return (
+            <li class="relative mx-1">
+              <a
+                href={season.path}
+                class={`block px-6 py-2 border-2 transition-all duration-200 relative z-10 font-bold ${
+                  isActive
+                    ? `border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] translate-x-[-2px] translate-y-[-2px] ${activeTextClass}`
+                    : "border-transparent text-gray-500 hover:text-black hover:bg-gray-200"
+                }`}
+              >
+                <span class="relative z-20">{season.name}</span>
+              </a>
+              {isActive && (
+                <div
+                  class={`absolute inset-0 ${activeBgClass} border-2 border-black`}
+                  transition:name="active-pill"
+                />
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+</header>

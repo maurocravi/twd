@@ -1,0 +1,50 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="The Walking Dead - Season 2">
+    <div
+        class="relative w-full h-full flex flex-col items-center justify-center overflow-hidden"
+    >
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img
+                src="/season2.png"
+                alt="The Walking Dead Season 2"
+                class="w-full h-full object-cover object-center"
+            />
+            <!-- Gradient Overlay for readability -->
+            <div
+                class="absolute inset-0 bg-linear-to-b from-sky-950/70 via-black/40 to-black/90"
+            >
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div
+            class="relative z-10 text-center flex flex-col items-center gap-8 mt-20"
+        >
+            <h1
+                class="text-7xl md:text-9xl font-header tracking-wider text-slate-100 drop-shadow-[0_10px_10px_rgba(2,132,199,0.3)]"
+            >
+                The Walking Dead<br />
+                <span
+                    class="text-transparent bg-clip-text bg-linear-to-r from-cyan-200 to-cyan-500"
+                    >Season 2</span
+                >
+            </h1>
+
+            <p
+                class="text-lg md:text-xl text-sky-100 max-w-2xl px-4 drop-shadow-md font-medium"
+            >
+                Trust no one. Survive at all costs.
+            </p>
+
+            <button
+                class="px-8 py-4 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-full transition-transform hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(8,145,178,0.5)] mt-4"
+            >
+                Play Now
+            </button>
+        </div>
+    </div>
+</Layout>
